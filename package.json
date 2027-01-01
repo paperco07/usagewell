@@ -1,0 +1,28 @@
+{
+  "name": "usage-tracker-45264d39",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first AI coding usage tracker: desktop dashboard, CLI, and GitHub stats cards.",
+  "type": "module",
+  "author": "Usagewell contributors",
+  "license": "MIT",
+  "main": "src/desktop/main.js",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "start": "electron .",
+    "cli": "node src/cli/main.js",
+    "test": "node --test \"test/*.test.js\"",
+    "pack:win": "electron-builder --win",
+    "verify": "node scripts/verify-local.js",
+    "verify:raw": "node scripts/verify-raw.js"
+  },
+  "dependencies": {
+    "ccusage": "20.1.7"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  }
+}

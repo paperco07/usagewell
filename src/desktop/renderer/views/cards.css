@@ -1,0 +1,116 @@
+/* Card builder. Uses the shell's properties and shared control classes. */
+.cards-host { container: cards / inline-size; }
+.cards-page { display: grid; gap: var(--gap); }
+.cards-page > *, .cards-builder > * { min-width: 0; }
+.cards-builder { display: grid; grid-template-columns: minmax(0, 1fr) clamp(17rem, 37cqi, 26rem); gap: var(--gap); align-items: start; --cards-beside: 1; }
+
+/* The page scrolls the options; the preview stays in sight beside them. cards.js picks the mode:
+   sticky: the preview stays and stops above the public list, which ends the column. together: both stay. loose: both scroll. */
+.cards-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.cards-side[data-mode="sticky"] { align-self: stretch; grid-template-rows: 1fr auto; }
+.cards-side[data-mode="sticky"] > .cards-track { align-self: stretch; }
+.cards-track { min-width: 0; }
+.cards-side[data-mode="sticky"] .cards-result, .cards-side[data-mode="together"] { position: sticky; top: 0; }
+.cards-result { container: preview / inline-size; padding: 0; overflow: clip; }
+.cards-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.875rem; padding: 0.75rem var(--gap); }
+.cards-head > .segmented { flex-wrap: nowrap; margin-right: auto; }
+.cards-head > .segmented label { padding-inline: 0.625rem; }
+.cards-actions { display: flex; gap: 0.5rem; }
+.cards-actions .btn { padding-inline: 0.8125rem; }
+/* A message takes the place of the size text, so it never moves the preview. */
+.cards-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding: 0.3125rem var(--gap); font-size: var(--text-sm); }
+.cards-note .link { min-height: 1.875rem; }
+.cards-status { font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.cards-status:not(.danger) { color: var(--accent); }
+.cards-status:empty { position: absolute; } /* Out of the row, but still there for screen readers. */
+.cards-status:not(:empty) + .cards-size { display: none; }
+.cards-size { font-variant-numeric: tabular-nums; }
+
+/* The stage imitates a GitHub page, so its colors are GitHub's, not the app's. */
+.cards-stage { color-scheme: light; display: grid; place-items: safe center; min-height: 9rem; padding: 1rem var(--gap); background: #ffffff; border-block: 1px solid var(--border); }
+.cards-stage-dark { color-scheme: dark; background: #0d1117; }
+.cards-stage .muted { color: #59636e; }
+.cards-stage-dark .muted { color: #9198a1; }
+.cards-stage-scroll { overflow: auto; }
+.cards-stage:focus-visible { outline-offset: -2px; }
+.cards-image { display: block; height: auto; }
+.cards-privacy { scroll-margin-block: 1.5rem; }
+.cards-privacy .fine { max-width: none; }
+.cards-public { columns: 14rem; column-gap: 2rem; margin-bottom: 0.625rem; }
+.cards-public li { padding: 0.1875rem 0; break-inside: avoid; overflow-wrap: anywhere; }
+
+.cards-options { display: grid; gap: var(--gap); align-items: start; }
+.cards-options > * { min-width: 0; }
+.cards-group { display: grid; gap: 0.75rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.cards-group + .cards-group { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.cards-group legend { float: left; padding: 0; font-weight: 620; line-height: 1.4; } /* Floated, it is laid out below the rule instead of on it. */
+.cards-layouts { display: grid; grid-template-columns: repeat(4, auto); gap: 0.25rem; padding: 0.1875rem; }
+.cards-layouts label { padding-inline: 0.25rem; }
+.cards-layouts label:not(:has(:checked)) { background: color-mix(in srgb, var(--text) 4%, transparent); }
+
+.cards-stats li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: 0.5rem; padding: 0.125rem 0; border-top: 1px solid var(--border); }
+.cards-stats .check { min-height: 2.125rem; }
+.cards-off .check:not(:hover) { color: var(--text-muted); }
+.cards-stats .fine { grid-column: 1 / -1; padding: 0 0 0.5rem 1.625rem; }
+.cards-moves { display: flex; flex: none; }
+.cards-move { display: grid; place-items: center; width: 2.125rem; height: 2.125rem; padding: 0; color: var(--text-muted); background: none; border: 0; border-radius: var(--radius); cursor: pointer; }
+.cards-move:hover:not(:disabled) { color: var(--text); background: var(--surface-2); }
+.cards-move:active:not(:disabled) { background: var(--border); }
+.cards-move:disabled { opacity: 0.3; cursor: default; }
+.cards-move svg { width: 0.875rem; height: 0.875rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.cards-details { display: flex; flex-wrap: wrap; gap: 0.125rem 1.5rem; }
+.cards-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 0.125rem 1rem; }
+
+.cards-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr)); gap: 0.625rem; }
+.cards-theme { position: relative; display: grid; gap: 0.375rem; padding: 0.375rem; border: 1px solid var(--control); border-radius: var(--radius); cursor: pointer; }
+.cards-theme:hover { background: var(--surface-2); }
+.cards-theme:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
+.cards-theme:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cards-theme input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+.cards-theme-name { display: flex; align-items: center; justify-content: space-between; padding-inline: 0.125rem; font-size: var(--text-sm); }
+.cards-theme-name svg { flex: none; width: 0.875rem; height: 0.875rem; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+.cards-theme :checked ~ .cards-theme-name svg { visibility: visible; }
+.cards-swatches { display: flex; height: 2.75rem; border-radius: 0.25rem; overflow: hidden; border: 1px solid var(--border); forced-color-adjust: none; }
+.cards-swatch { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 0.1875rem; background: var(--cards-bg); }
+.cards-swatch i { width: 0.5rem; height: 1rem; background: var(--cards-accent); border-radius: 1px 1px 0 0; }
+.cards-swatch i:nth-child(2) { height: 1.75rem; }
+.cards-swatch i:nth-child(3) { height: 1.375rem; background: var(--cards-ink); }
+
+.cards-colors li { border-top: 1px solid var(--border); }
+.cards-colors label { display: flex; align-items: center; gap: 0.75rem; min-height: 2.5rem; cursor: pointer; }
+.cards-colors label > :first-child { flex: 1; }
+.cards-colors input { flex: none; width: 3rem; height: 1.875rem; padding: 0.1875rem; background: var(--surface); border: 1px solid var(--control); border-radius: var(--radius); cursor: inherit; }
+.cards-colors input::-webkit-color-swatch-wrapper { padding: 0; }
+.cards-colors input::-webkit-color-swatch { border: 1px solid var(--border); border-radius: 0.25rem; }
+
+.cards-steps { margin: 0 0 1rem; padding-left: 1.375rem; display: grid; gap: 0.75rem; }
+.cards-steps li { padding-left: 0.25rem; max-width: 72ch; }
+.cards-steps li::marker { font-weight: 600; }
+.cards-snippet { display: block; margin-top: 0.5rem; padding: 0.5rem 0.75rem; font-family: var(--font-mono); font-size: var(--text-sm); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); overflow-wrap: anywhere; user-select: all; }
+
+/* Very wide: both option panels side by side. */
+@container cards (min-width: 88rem) {
+  .cards-builder { grid-template-columns: minmax(0, 1fr) 43rem; }
+  .cards-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards-layouts { grid-template-columns: 1fr 1fr; }
+}
+@container cards (min-width: 60rem) {
+  .cards-steps { grid-template-columns: 1fr 1fr 1.25fr; gap: 2.5rem; }
+}
+@container cards (max-width: 62rem) {
+  .cards-layouts { grid-template-columns: 1fr 1fr; }
+}
+@container preview (max-width: 35.5rem) {
+  .cards-stage { padding: 0.75rem; }
+  .cards-actions { flex: 1 0 100%; }
+  .cards-actions .btn { flex: 1; }
+}
+/* Small windows and strong zoom: one column. */
+@container cards (max-width: 38rem) {
+  .cards-builder { grid-template-columns: minmax(0, 1fr); --cards-beside: 0; }
+}
+@media (forced-colors: active) {
+  .cards-theme:has(:checked) { border-color: Highlight; outline: 2px solid Highlight; outline-offset: -2px; }
+  .cards-theme:has(:focus-visible) { outline: 3px solid CanvasText; outline-offset: 3px; }
+  .cards-theme-name svg { stroke: CanvasText; }
+}
